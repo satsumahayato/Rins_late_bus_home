@@ -4,6 +4,8 @@ An interactive pop-up paper town for a human-centered design class (DGMD E-59). 
 
 **Live demo:** _add your Vercel link here_
 
+Built with [Papercraft](https://github.com/xikhar/papercraft) by Shikhar (@xikhar).
+
 ## The five stages
 
 | # | Stage | Time | Rin feels |
@@ -64,5 +66,5 @@ A browser with WebGL turned on (any recent desktop browser) and an internet conn
 
 ## Credits
 
-- Built with the open-source [Papercraft](https://github.com/xikhar/papercraft) kit (MIT license, see `LICENSE-papercraft.txt`)
+- Built with [Papercraft](https://github.com/xikhar/papercraft) by Shikhar ([@xikhar](https://github.com/xikhar)), an open-source kit under the MIT license (see `LICENSE-papercraft.txt`)
 - 3D rendering by [three.js](https://threejs.org/)

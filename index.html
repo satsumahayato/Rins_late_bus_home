@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rin's late bus home: a paper journey map</title>
+<meta name="claude:search" content="Papercraft pop-up paper diorama of a user journey map for a human-centered design class (DGMD E-59): an evening student's happy bus ride home on a summer evening in five stages, with does, thinks, feels, bright spots, ways to make it even better and an emotion curve.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }
+</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #c4b9a7; }
+  canvas { display: block; }
+  :root { --paper: #f8f1e3; --ink: #2c2233; --soft: #6a5f6e; --rule: #ddd0bb; --accent: #c8452d; --teal: #2f6f73; }
+  body { font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); }
+  #panel {
+    position: absolute; z-index: 10; top: 16px; right: 16px; width: 340px; max-height: calc(100% - 32px); overflow: auto;
+    background: var(--paper); border-radius: 6px; padding: 18px 20px 16px;
+    box-shadow: 0 1px 0 #fffaf0 inset, 0 2px 0 #d9ccb4, 0 10px 24px rgba(30, 20, 40, 0.28);
+  }
+  #stage-no { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); margin: 0 0 4px; }
+  #stage-name { font-size: 24px; line-height: 1.15; margin: 0 0 10px; font-weight: 700; }
+  #stage-body p { font-size: 15px; line-height: 1.45; margin: 0 0 10px; }
+  #stage-body .ask { background: #efe4cf; padding: 10px 12px; border-radius: 4px; }
+  dl { display: grid; grid-template-columns: 62px 1fr; gap: 6px 10px; margin: 0 0 12px; font-size: 14.5px; line-height: 1.4; }
+  dt { font-weight: 700; color: var(--soft); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 2px; }
+  dd { margin: 0; }
+  .pain, .idea { font-size: 14.5px; line-height: 1.4; padding: 9px 12px; border-radius: 4px; margin: 0 0 8px; }
+  .pain { background: #fbecc0; border-left: 4px solid #e2a92a; }
+  .idea { background: #d9ebe6; border-left: 4px solid var(--teal); }
+  .pain b, .idea b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  #curve-wrap { border-top: 1px solid var(--rule); margin-top: 10px; padding-top: 8px; }
+  #curve-wrap small { font-size: 11.5px; color: var(--soft); text-transform: uppercase; letter-spacing: 0.05em; }
+  #curve svg { width: 100%; height: auto; display: block; }
+  #curve .line { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-linejoin: round; }
+  #curve .mid { stroke: var(--rule); stroke-dasharray: 3 4; }
+  #curve .dot { fill: var(--paper); stroke: var(--teal); stroke-width: 2; }
+  #curve .dot.on { fill: var(--accent); stroke: var(--accent); }
+  #nav { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  #nav button, #dots button { font: inherit; cursor: pointer; border-radius: 4px; border: 1px solid #cdbf9f; background: #fffaf0; color: var(--ink); }
+  #nav button { padding: 8px 12px; font-size: 14px; }
+  #nav #next { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 600; }
+  #nav button:disabled { opacity: 0.4; cursor: default; }
+  #dots { display: flex; gap: 5px; margin-top: 10px; }
+  #dots button { width: 30px; height: 30px; font-size: 13px; padding: 0; }
+  #dots button[aria-current="step"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #hint { margin-top: 10px; font-size: 12px; color: var(--soft); }
+  #loading, #error { position: absolute; z-index: 20; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--paper); color: var(--ink);
+    padding: 14px 18px; border-radius: 6px; box-shadow: 0 8px 22px rgba(30, 20, 40, 0.3); font-size: 15px; max-width: 360px; text-align: center; }
+  #error { display: none; }
+  body.ready #loading { display: none; }
+  body.failed #error { display: block; }
+  body.failed #loading { display: none; }
+  @media (max-width: 720px) {
+    #panel { top: auto; bottom: 0; right: 0; left: 0; width: auto; max-height: 46%; border-radius: 10px 10px 0 0; padding: 14px 16px 12px; }
+    #stage-name { font-size: 20px; }
+    #hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="loading">Folding the paper town&hellip;</div>
+<div id="error">The 3D scene could not start in this browser. It needs WebGL and access to the three.js library online.</div>
+<aside id="panel" aria-live="polite">
+  <p id="stage-no">Journey map</p>
+  <h1 id="stage-name">Rin's late bus home</h1>
+  <div id="stage-body"></div>
+  <div id="curve-wrap"><small>How Rin feels</small><div id="curve"></div></div>
+  <div id="nav">
+    <button type="button" id="prev">Back</button>
+    <button type="button" id="next">Start the journey</button>
+    <button type="button" id="overview">Whole map</button>
+  </div>
+  <div id="dots"></div>
+  <div id="hint">Arrow keys move between stages. Drag the scene to look around.</div>
+</aside>
+<script>
+  const fail = () => document.body.classList.add('failed');
+  addEventListener('error', (e) => { if (!document.body.classList.contains('ready')) fail(); });
+  addEventListener('unhandledrejection', () => { if (!document.body.classList.contains('ready')) fail(); });
+</script>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
